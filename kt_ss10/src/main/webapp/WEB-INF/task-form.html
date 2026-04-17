@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<form th:action="@{/tasks}" th:object="${taskItem}" method="post">
+
+  <div>
+    ID: <input type="text" th:field="*{id}" />
+  </div>
+
+  <div>
+    Title: <input type="text" th:field="*{title}" />
+    <p th:errors="*{title}" style="color:red"></p>
+  </div>
+
+  <div>
+    Deadline: <input type="date" th:field="*{deadline}" />
+    <p th:errors="*{deadline}" style="color:red"></p>
+  </div>
+
+  <div>
+    Priority:
+    <select th:field="*{priority}">
+      <option value="HIGH">HIGH</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="LOW">LOW</option>
+    </select>
+    <p th:errors="*{priority}" style="color:red"></p>
+  </div>
+
+  <button type="submit">Save</button>
+</form>
+
+</body>
+</html>
